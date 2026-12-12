@@ -1,0 +1,1799 @@
+﻿<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#111210" />
+  <meta name="description"
+    content="Kampala Motors imports brand-new cars from around the world to Uganda. Find your next car with director Talemwa Paul." />
+  <title>Kampala Motors ” Your road. Your next car.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #111210;
+      --paper: #f5f4f0;
+      --muted: #8e9089;
+      --lime: #d6f15a;
+      --line: rgba(255, 255, 255, .15);
+      --font: 'DM Sans', sans-serif;
+      --display: 'Manrope', sans-serif
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .wrap {
+      width: min(1380px, 100% - 88px);
+      margin: auto
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase
+    }
+
+    .topbar {
+      height: 43px;
+      background: #111210;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 18px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .02em
+    }
+
+    .topbar span {
+      display: none
+    }
+
+    .topbar a {
+      color: var(--lime);
+      padding-bottom: 1px
+    }
+
+    .header {
+      height: 76px;
+      background: #111210;
+      color: white;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 5;
+      border-bottom: 1px solid rgba(255, 255, 255, .1)
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 210px
+    }
+
+    .brand-mark {
+      width: 31px;
+      height: 31px;
+      border: 1px solid var(--lime);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--lime);
+      font: 800 13px var(--display);
+      letter-spacing: -.08em
+    }
+
+    .brand-name {
+      font: 800 14px var(--display);
+      letter-spacing: .075em
+    }
+
+    .brand-name small {
+      display: block;
+      font: 600 8px var(--font);
+      letter-spacing: .27em;
+      color: #999b92;
+      margin-top: 2px
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      color: #c4c5bf;
+      font-size: 12px;
+      font-weight: 500
+    }
+
+    .nav-links a {
+      transition: color .2s
+    }
+
+    .nav-links a:hover {
+      color: var(--lime)
+    }
+
+    .nav-cta {
+      height: 41px;
+      padding: 0 17px;
+      border: 1px solid rgba(255, 255, 255, .26);
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 11px;
+      font-weight: 600;
+      transition: .25s
+    }
+
+    .nav-cta:hover {
+      background: var(--lime);
+      color: #111;
+      border-color: var(--lime)
+    }
+
+    .nav-cta b {
+      font-size: 16px;
+      font-weight: 400
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 24px
+    }
+
+    .hero {
+      background: #111210;
+      color: white;
+      min-height: 580px;
+      height: min(690px, calc(100svh - 119px));
+      max-height: 760px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: #070606;
+      z-index: -2;
+      transform: scale(1.035);
+      animation: heroEnter 1.2s cubic-bezier(.2, .7, .2, 1) both, heroTurn 18s ease-in-out 1.2s infinite alternate
+    }
+
+    .hero-paint {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      clip-path: circle(0 at 70% 58%);
+      pointer-events: none
+    }
+
+    .hero-paint.is-active { clip-path: none }
+
+    .hero-paint.is-revealing {
+      clip-path: circle(150vmax at 70% 58%);
+      transition: clip-path .95s cubic-bezier(.2, .78, .2, 1)
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      background: radial-gradient(ellipse at 73% 45%, transparent 14%, rgba(0, 0, 0, .17) 76%);
+      pointer-events: none
+    }
+
+    .hero-colors {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      bottom: 23px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      color: #fff;
+      background: rgba(12, 13, 11, .72);
+      border: 1px solid rgba(255,255,255,.2);
+      backdrop-filter: blur(12px)
+    }
+
+    .hero-colors-label {
+      margin-right: 4px;
+      color: #c4c5bf;
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap
+    }
+
+    .paint-choice {
+      width: 23px;
+      height: 23px;
+      padding: 0;
+      border: 1px solid rgba(255,255,255,.6);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 0 2px transparent;
+      transition: box-shadow .2s, transform .2s
+    }
+
+    .paint-choice:hover { transform: scale(1.12) }
+    .paint-choice[aria-pressed="true"] { box-shadow: 0 0 0 2px #111, 0 0 0 3px var(--lime) }
+    .paint-choice[data-paint="black"] { background: #17191b }
+    .paint-choice[data-paint="white"] { background: #f1f0eb }
+    .paint-choice[data-paint="blue"] { background: #315a85 }
+    .paint-choice[data-paint="silver"] { background: #aeb3b8 }
+
+    .hero-content {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 35px 0 52px;
+      position: relative;
+      z-index: 2
+    }
+
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--lime);
+      margin-bottom: 21px;
+      animation: rise .7s .1s both
+    }
+
+    .hero-kicker i {
+      width: 27px;
+      height: 1px;
+      background: var(--lime)
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0
+    }
+
+    .hero h1 {
+      font: 500 clamp(48px, 7.3vw, 102px)/.99 var(--display);
+      letter-spacing: -.078em;
+      max-width: 690px;
+      margin: 0 0 22px;
+      animation: rise .8s .2s both
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--lime)
+    }
+
+    .hero-copy {
+      max-width: 410px;
+      color: #c7c8c0;
+      font-size: 14px;
+      line-height: 1.75;
+      margin-bottom: 29px;
+      animation: rise .8s .3s both
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      animation: rise .8s .4s both
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 19px;
+      min-height: 49px;
+      padding: 0 19px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .025em;
+      border: 1px solid transparent;
+      transition: transform .25s, background .25s, color .25s
+    }
+
+    .btn:hover {
+      transform: translateY(-2px)
+    }
+
+    .btn-primary {
+      background: var(--lime);
+      color: #111
+    }
+
+    .btn-primary:hover {
+      background: #e3fa75
+    }
+
+    .btn-ghost {
+      border-color: rgba(255, 255, 255, .48);
+      color: white
+    }
+
+    .btn-ghost:hover {
+      background: white;
+      color: #111
+    }
+
+    .btn .arrow {
+      font-size: 17px;
+      font-weight: 400
+    }
+
+    .hero-index {
+      position: absolute;
+      right: 0;
+      bottom: 37px;
+      color: rgba(255, 255, 255, .6);
+      font-size: 10px;
+      letter-spacing: .1em
+    }
+
+    .hero-index strong {
+      color: white;
+      font-weight: 500
+    }
+
+    .hero-scroll {
+      position: absolute;
+      left: 0;
+      bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255, 255, 255, .65);
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase
+    }
+
+    .hero-scroll:before {
+      content: "";
+      width: 31px;
+      height: 1px;
+      background: var(--lime)
+    }
+
+    .proof {
+      background: #fff;
+      border-bottom: 1px solid #e7e6e0
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      min-height: 103px;
+      align-items: center
+    }
+
+    .proof-item {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      padding: 15px 24px;
+      border-right: 1px solid #e9e8e3
+    }
+
+    .proof-item:first-child {
+      padding-left: 0
+    }
+
+    .proof-item:last-child {
+      border: 0
+    }
+
+    .proof-item strong {
+      font: 700 12px var(--display);
+      display: block;
+      margin-bottom: 4px
+    }
+
+    .proof-item small {
+      color: #777970;
+      font-size: 10px
+    }
+
+    .section {
+      padding: 94px 0
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+      margin-bottom: 35px
+    }
+
+    .section-label {
+      color: #748222;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 13px
+    }
+
+    .section-label:before {
+      content: "";
+      width: 19px;
+      height: 1px;
+      background: #9ba65b
+    }
+
+    .section h2 {
+      font: 600 clamp(32px, 4.1vw, 51px)/1.1 var(--display);
+      letter-spacing: -.065em;
+      margin: 0
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: #72746d;
+      line-height: 1.7;
+      max-width: 350px;
+      margin: 0 0 3px
+    }
+
+    .makes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px
+    }
+
+    .make-card {
+      height: 212px;
+      background: white;
+      border: 1px solid #e9e8e2;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s, border-color .25s, box-shadow .25s
+    }
+
+    .make-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .55s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .make-card:hover .make-photo {
+      transform: scale(1.055)
+    }
+
+    .make-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 11, 9, .45), rgba(10, 11, 9, .04) 38%, rgba(10, 11, 9, .82));
+      pointer-events: none;
+    }
+
+    .make-card> :not(.make-photo) {
+      position: relative;
+      z-index: 1
+    }
+
+    .make-card .make-card-top,
+    .make-card .make-wordmark,
+    .make-card .make-foot {
+      color: white
+    }
+
+    .make-card .make-wordmark {
+      text-shadow: 0 1px 12px #0008
+    }
+
+    .make-card .make-card-top span {
+      color: #ffffffd9
+    }
+
+    .make-card .make-foot i {
+      color: var(--lime)
+    }
+
+    .make-card:hover {
+      transform: translateY(-4px);
+      border-color: #c8d68a;
+      box-shadow: 0 12px 35px #28320b0e
+    }
+
+    .make-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #8a8d83
+    }
+
+    .make-card-top span {
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase
+    }
+
+    .make-card-top b {
+      font-size: 16px;
+      font-weight: 400
+    }
+
+    .make-wordmark {
+      font: 800 clamp(19px, 2.6vw, 30px) var(--display);
+      letter-spacing: -.08em;
+      color: #22241f
+    }
+
+    .make-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #85877e;
+      font-size: 10px
+    }
+
+    .make-foot i {
+      font-style: normal;
+      color: #687523;
+      font-size: 16px
+    }
+
+    .custom-card {
+      background: var(--lime);
+      border-color: var(--lime)
+    }
+
+    .custom-card::after {
+      background: linear-gradient(180deg, rgba(10, 11, 9, .34), rgba(10, 11, 9, .03) 35%, rgba(10, 11, 9, .76))
+    }
+
+    .custom-card .make-wordmark {
+      font-size: 24px;
+      line-height: 1.12
+    }
+
+    .custom-card .make-card-top,
+    .custom-card .make-foot {
+      color: white
+    }
+
+    .feature {
+      background: #eaeae4;
+      padding: 80px 0
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 75px;
+      align-items: center
+    }
+
+    .feature-copy h2 {
+      font: 600 clamp(36px, 4.2vw, 55px)/1.08 var(--display);
+      letter-spacing: -.07em;
+      margin: 0 0 17px
+    }
+
+    .feature-copy>p {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #696b64;
+      max-width: 440px;
+      margin-bottom: 28px
+    }
+
+    .feature-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 21px 18px;
+      margin: 0 0 30px
+    }
+
+    .feature-point {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start
+    }
+
+    .feature-point strong {
+      font-size: 11px;
+      display: block;
+      margin: 2px 0 4px
+    }
+
+    .feature-point small {
+      font-size: 10px;
+      color: #777970;
+      line-height: 1.45;
+      display: block
+    }
+
+    .feature-visual {
+      height: 430px;
+      position: relative;
+      background: #111;
+      overflow: hidden
+    }
+
+    .feature-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.76)
+    }
+
+    .visual-tag {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      padding: 9px 12px;
+      background: #111c;
+      color: white;
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border: 1px solid #ffffff4a;
+      backdrop-filter: blur(8px)
+    }
+
+    .visual-caption {
+      position: absolute;
+      bottom: 20px;
+      left: 22px;
+      right: 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      color: white
+    }
+
+    .visual-caption small {
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #ffffffad;
+      display: block;
+      margin-bottom: 6px
+    }
+
+    .visual-caption strong {
+      font: 600 19px var(--display);
+      letter-spacing: -.04em
+    }
+
+    .visual-caption a {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #ffffff87;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      transition: .2s
+    }
+
+    .visual-caption a:hover {
+      background: var(--lime);
+      color: #111;
+      border-color: var(--lime)
+    }
+
+    .process {
+      background: white
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid #e7e7e1;
+      margin-top: 39px
+    }
+
+    .process-step {
+      padding: 22px 24px 5px 0;
+      position: relative
+    }
+
+    .process-step+.process-step {
+      padding-left: 23px;
+      border-left: 1px solid #e7e7e1
+    }
+
+    .step-no {
+      color: #849035;
+      font: 600 10px var(--display);
+      letter-spacing: .12em;
+      margin-bottom: 22px
+    }
+
+    .process-step h3 {
+      font: 700 15px var(--display);
+      letter-spacing: -.025em;
+      margin-bottom: 9px
+    }
+
+    .process-step p {
+      color: #74766d;
+      font-size: 11px;
+      line-height: 1.7;
+      margin: 0;
+      max-width: 220px
+    }
+
+    .order {
+      background: #111210;
+      color: white;
+      padding: 88px 0;
+      position: relative;
+      overflow: hidden
+    }
+
+    .order-layout {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 85px;
+      position: relative;
+      z-index: 1
+    }
+
+    .order-intro {
+      padding-top: 8px
+    }
+
+    .order-intro .section-label {
+      color: var(--lime)
+    }
+
+    .order-intro .section-label:before {
+      background: var(--lime)
+    }
+
+    .order-intro h2 {
+      font: 600 clamp(38px, 4.6vw, 57px)/1.06 var(--display);
+      letter-spacing: -.075em;
+      margin: 0 0 18px
+    }
+
+    .order-intro>p {
+      color: #a9aaa3;
+      font-size: 12px;
+      line-height: 1.8;
+      max-width: 350px;
+      margin-bottom: 33px
+    }
+
+    .director {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      max-width: 340px
+    }
+
+    .director-avatar {
+      width: 41px;
+      height: 41px;
+      border: 1px solid #596039;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #252820;
+      color: var(--lime);
+      font: 700 12px var(--display)
+    }
+
+    .director strong {
+      font-size: 11px;
+      display: block;
+      margin-bottom: 4px
+    }
+
+    .director small {
+      font-size: 10px;
+      color: #999a92
+    }
+
+    .form-card {
+      background: #1b1c19;
+      padding: 30px;
+      border: 1px solid #31322e
+    }
+
+    .form-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px
+    }
+
+    .form-title h3 {
+      font: 600 17px var(--display);
+      letter-spacing: -.035em;
+      margin: 0
+    }
+
+    .form-title span {
+      color: var(--lime);
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px
+    }
+
+    .field.full {
+      grid-column: 1/-1
+    }
+
+    .field label {
+      font-size: 10px;
+      color: #c1c2bb;
+      font-weight: 500
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid #41423d;
+      background: #131411;
+      color: white;
+      border-radius: 0;
+      outline: none;
+      padding: 0 12px;
+      height: 43px;
+      font-size: 11px;
+      transition: border-color .2s
+    }
+
+    .field textarea {
+      height: 78px;
+      padding: 12px;
+      resize: vertical
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #777970
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--lime)
+    }
+
+    .field select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23c3c4bb' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 13px center
+    }
+
+    .field select:invalid {
+      color: #777970
+    }
+
+    .form-submit {
+      margin-top: 16px;
+      width: 100%;
+      border: 0;
+      cursor: pointer
+    }
+
+    .form-note {
+      font-size: 9px;
+      color: #888980;
+      text-align: center;
+      margin: 12px 0 0;
+      line-height: 1.6
+    }
+
+    .success {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      background: #29301c;
+      border: 1px solid #515c2d;
+      color: #e7f4ba;
+      font-size: 11px;
+      line-height: 1.6
+    }
+
+    .success.show {
+      display: block
+    }
+
+    .footer {
+      background: #0a0b09;
+      color: white;
+      border-top: 1px solid #252622;
+      padding: 30px 0
+    }
+
+    .footer-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+      color: #a7a89f;
+      font-size: 10px
+    }
+
+    .footer-contact {
+      display: flex;
+      gap: 16px;
+      color: #d3d4ce;
+      font-size: 10px
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #252622;
+      margin-top: 25px;
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      color: #74766e;
+      font-size: 9px
+    }
+
+    .footer-bottom a {
+      color: #babcaf
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(18px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes heroEnter {
+      from {
+        opacity: .5;
+        transform: scale(1.08)
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1.035)
+      }
+    }
+
+    @keyframes heroTurn {
+      from {
+        transform: scale(1.035) translateX(0)
+      }
+
+      to {
+        transform: scale(1.09) translateX(-1.4%)
+      }
+    }
+
+    @media(max-width:980px) {
+      .wrap {
+        width: calc(100% - 52px)
+      }
+
+      .nav-links {
+        gap: 18px
+      }
+
+      .brand {
+        min-width: 175px
+      }
+
+      .hero {
+        height: 650px
+      }
+
+      .proof-item {
+        padding: 12px
+      }
+
+      .proof-item strong {
+        font-size: 11px
+      }
+
+      .feature-row {
+        gap: 38px
+      }
+
+      .feature-visual {
+        height: 380px
+      }
+
+      .order-layout {
+        gap: 40px
+      }
+
+      .form-card {
+        padding: 24px
+      }
+    }
+
+    @media(max-width:700px) {
+      html {
+        scroll-padding-top: 70px
+      }
+
+      .wrap {
+        width: calc(100% - 36px)
+      }
+
+      .topbar {
+        height: 37px;
+        font-size: 9px
+      }
+
+      .header {
+        height: 65px
+      }
+
+      .nav {
+        gap: 10px
+      }
+
+      .brand {
+        min-width: 0
+      }
+
+      .brand-mark {
+        width: 29px;
+        height: 29px
+      }
+
+      .brand-name {
+        font-size: 12px
+      }
+
+      .nav-cta {
+        height: 37px;
+        padding: 0 11px;
+        gap: 8px;
+        font-size: 10px
+      }
+
+      .menu-toggle {
+        display: block;
+        line-height: 1;
+        padding: 5px
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        padding: 18px;
+        background: #111210;
+        border-top: 1px solid var(--line);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0
+      }
+
+      .nav-links.open {
+        display: flex
+      }
+
+      .nav-links a {
+        padding: 13px 0;
+        border-bottom: 1px solid #ffffff15
+      }
+
+      .hero {
+        height: 690px;
+        min-height: 560px;
+        max-height: calc(100svh - 102px)
+      }
+
+      .hero-bg {
+        background-position: 59% center;
+        animation: heroEnter 1.2s cubic-bezier(.2, .7, .2, 1) both, heroTurn 18s ease-in-out 1.2s infinite alternate;
+        background-image: none
+      }
+
+      .hero-paint { object-position: 58% center }
+
+      .hero-content {
+        padding: 20px 0 42px
+      }
+
+      .hero-colors { bottom: 60px; gap: 8px }
+
+      .hero h1 {
+        font-size: clamp(52px, 13vw, 78px);
+        max-width: 520px
+      }
+
+      .hero-colors-label { font-size: 8px }
+      .paint-choice { width: 21px; height: 21px }
+
+      .hero-copy {
+        font-size: 12px;
+        max-width: 330px
+      }
+
+      .hero-actions {
+        flex-wrap: wrap
+      }
+
+      .btn {
+        min-height: 45px;
+        padding: 0 14px;
+        gap: 12px
+      }
+
+      .hero-scroll {
+        bottom: 20px
+      }
+
+      .hero-index {
+        bottom: 20px
+      }
+
+      .proof-grid {
+        grid-template-columns: 1fr 1fr;
+        padding: 7px 0
+      }
+
+      .proof-item {
+        padding: 12px 8px;
+        border-right: 0
+      }
+
+      .proof-item:nth-child(odd) {
+        border-right: 1px solid #e9e8e3
+      }
+
+      .proof-item:first-child {
+        padding-left: 8px
+      }
+
+      .proof-item small {
+        font-size: 9px
+      }
+
+      .section {
+        padding: 65px 0
+      }
+
+      .section-head {
+        display: block;
+        margin-bottom: 25px
+      }
+
+      .section h2 {
+        font-size: 38px
+      }
+
+      .section-sub {
+        margin-top: 12px
+      }
+
+      .makes {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px
+      }
+
+      .make-card {
+        height: 143px;
+        padding: 15px
+      }
+
+      .make-wordmark {
+        font-size: 23px
+      }
+
+      .custom-card .make-wordmark {
+        font-size: 21px
+      }
+
+      .feature {
+        padding: 60px 0
+      }
+
+      .feature-row {
+        grid-template-columns: 1fr;
+        gap: 30px
+      }
+
+      .feature-copy h2 {
+        font-size: 42px
+      }
+
+      .feature-copy>p {
+        font-size: 12px
+      }
+
+      .feature-visual {
+        height: 320px
+      }
+
+      .feature-points {
+        gap: 17px 12px
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+        margin-top: 26px
+      }
+
+      .process-step {
+        padding: 18px 12px 20px 0
+      }
+
+      .process-step+.process-step {
+        padding-left: 14px
+      }
+
+      .process-step:nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+        border-top: 1px solid #e7e7e1
+      }
+
+      .process-step:nth-child(4) {
+        border-top: 1px solid #e7e7e1
+      }
+
+      .step-no {
+        margin-bottom: 15px
+      }
+
+      .process-step h3 {
+        font-size: 14px
+      }
+
+      .process-step p {
+        font-size: 10px
+      }
+
+      .order {
+        padding: 64px 0
+      }
+
+      .order-layout {
+        grid-template-columns: 1fr;
+        gap: 32px
+      }
+
+      .order-intro h2 {
+        font-size: 44px
+      }
+
+      .order-intro>p {
+        margin-bottom: 22px
+      }
+
+      .form-card {
+        padding: 21px 17px
+      }
+
+      .form-grid {
+        gap: 13px 10px
+      }
+
+      .field input,
+      .field select {
+        height: 41px;
+        padding: 0 9px
+      }
+
+      .footer-main {
+        align-items: flex-start;
+        flex-wrap: wrap
+      }
+
+      .footer-links {
+        order: 3;
+        width: 100%;
+        gap: 17px;
+        flex-wrap: wrap
+      }
+
+      .footer-contact {
+        flex-direction: column;
+        gap: 7px;
+        text-align: right
+      }
+
+      .footer-bottom {
+        font-size: 8px;
+        gap: 16px
+      }
+
+      .footer-bottom span:last-child {
+        text-align: right
+      }
+    }
+
+    @media(max-width:390px) {
+      .wrap {
+        width: calc(100% - 28px)
+      }
+
+      .topbar {
+        font-size: 8px
+      }
+
+      .nav-cta {
+        font-size: 9px;
+        padding: 0 8px
+      }
+
+      .hero h1 {
+        font-size: 50px
+      }
+
+      .hero-actions {
+        gap: 8px
+      }
+
+      .btn {
+        font-size: 10px;
+        padding: 0 11px
+      }
+
+      .proof-item {
+        gap: 8px
+      }
+
+      .proof-item strong {
+        font-size: 10px
+      }
+
+      .proof-item small {
+        font-size: 8px
+      }
+
+      .form-title h3 {
+        font-size: 15px
+      }
+
+      .form-title span {
+        font-size: 8px
+      }
+
+      .field label {
+        font-size: 9px
+      }
+
+      .field input,
+      .field select {
+        font-size: 10px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *:before,
+      *:after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar"><span>â—</span> Importing brand-new vehicles to Uganda <span>â€”</span> <a href="#order">Start
+      your
+      order <span aria-hidden="true"></span></a></div>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Kampala Motors home"><span class="brand-mark">KM</span><span
+          class="brand-name">KAMPALA MOTORS<small>DRIVE WHAT MOVES YOU</small></span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="#brands">Our brands</a><a
+          href="#why-us">Why Kampala Motors</a><a href="#process">How it works</a><a href="#order">Contact</a></nav>
+      <a class="nav-cta" href="#order">Find your car </a><button class="menu-toggle" aria-label="Open menu"
+        aria-expanded="false">â˜°</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <img class="hero-paint is-active" id="heroPaintActive" alt="" />
+      <img class="hero-paint" id="heroPaintReveal" alt="" />
+      <div class="wrap hero-content">
+        <div class="eyebrow hero-kicker"><i></i> Your trusted car import partner</div>
+        <h1>Your road.<br />Your next <em>car.</em></h1>
+        <p class="hero-copy">We import brand-new cars from around the world to Uganda. Choose a brand and model to get
+          started.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#order">Order your car</a><a class="btn btn-ghost"
+            href="#brands">Explore our brands</a></div>
+        <div class="hero-scroll">Scroll to discover</div>
+        <div class="hero-index">MADE FOR YOUR JOURNEY</div>
+      </div>
+      <div class="hero-colors" role="group" aria-label="Choose exterior colour">
+        <span class="hero-colors-label">Choose a colour</span>
+        <button class="paint-choice" type="button" data-paint="black" aria-label="Black Range Rover Sport" aria-pressed="true"></button>
+        <button class="paint-choice" type="button" data-paint="white" aria-label="White Range Rover Sport" aria-pressed="false"></button>
+        <button class="paint-choice" type="button" data-paint="blue" aria-label="Blue Range Rover Sport" aria-pressed="false"></button>
+        <button class="paint-choice" type="button" data-paint="silver" aria-label="Silver Range Rover Sport" aria-pressed="false"></button>
+      </div>
+    </section>
+    <section class="proof" aria-label="Our service">
+      <div class="wrap proof-grid">
+        <div class="proof-item">
+          <div><strong>Worldwide sourcing</strong><small>Cars from across the globe</small></div>
+        </div>
+        <div class="proof-item">
+          <div><strong>Brand-new vehicles</strong><small>Fresh from the manufacturer</small></div>
+        </div>
+        <div class="proof-item">
+          <div><strong>Guidance at every step</strong><small>A real person to help you</small></div>
+        </div>
+        <div class="proof-item">
+          <div><strong>Proudly serving Uganda</strong><small>From enquiry to arrival</small></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="brands">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow section-label">A world of choice</div>
+            <h2>Find the name<br />that moves you.</h2>
+          </div>
+          <p class="section-sub">From everyday dependability to something extraordinary, tell us which brand you have in
+            mind. Weâ€™ll help find the right new car for you.</p>
+        </div>
+        <div class="makes">
+          <a class="make-card" href="#order" data-make="Toyota">
+            <img class="make-photo"
+              src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=85"
+              alt="Recent Toyota SUV model" loading="lazy" />
+            <div class="make-card-top"><span>Made for the journey</span></div>
+            <div class="make-wordmark">TOYOTA</div>
+            <div class="make-foot"><span>Quality. Durability. Reliability.</span></div>
+          </a>
+          <a class="make-card" href="#order" data-make="Mercedes-Benz">
+            <img class="make-photo"
+              src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=85"
+              alt="Recent Mercedes-Benz luxury sedan" loading="lazy" />
+            <div class="make-card-top"><span>Engineering excellence</span></div>
+            <div class="make-wordmark">Mercedes-Benz</div>
+            <div class="make-foot"><span>For those who move forward.</span></div>
+          </a>
+          <a class="make-card" href="#order" data-make="BMW">
+            <img class="make-photo"
+              src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=85"
+              alt="Recent BMW performance sedan" loading="lazy" />
+            <div class="make-card-top"><span>Born to perform</span></div>
+            <div class="make-wordmark">BMW</div>
+            <div class="make-foot"><span>The ultimate driving machine.</span></div>
+          </a>
+          <a class="make-card" href="#order" data-make="Lexus">
+            <img class="make-photo"
+              src="https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=900&q=85"
+              alt="Recent Lexus luxury SUV" loading="lazy" />
+            <div class="make-card-top"><span>Refined by design</span></div>
+            <div class="make-wordmark">LEXUS</div>
+            <div class="make-foot"><span>Experience amazing.</span></div>
+          </a>
+          <a class="make-card" href="#order" data-make="Land Rover">
+            <img class="make-photo"
+              src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85"
+              alt="Recent Land Rover off-road SUV" loading="lazy" />
+            <div class="make-card-top"><span>Go beyond</span></div>
+            <div class="make-wordmark">LAND ROVER</div>
+            <div class="make-foot"><span>Above and beyond.</span></div>
+          </a>
+          <a class="make-card" href="#order" data-make="Nissan">
+            <img class="make-photo"
+              src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=900&q=85"
+              alt="Recent Nissan passenger car" loading="lazy" />
+            <div class="make-card-top"><span>Innovation that excites</span></div>
+            <div class="make-wordmark">NISSAN</div>
+            <div class="make-foot"><span>Make every drive count.</span></div>
+          </a>
+          <a class="make-card" href="#order" data-make="Audi">
+            <img class="make-photo"
+              src="https://uploads.audi.com/system/production/media/127296/images/8a5d82fc8ae883c9e524b950fb47bdea7ff14bce/A250229_web_2880.jpg?1741277570="
+              alt="Audi Q5 SUV in Tambora grey metallic" loading="lazy" />
+            <div class="make-card-top"><span>Progress in motion</span></div>
+            <div class="make-wordmark">AUDI</div>
+            <div class="make-foot"><span>Vorsprung durch Technik.</span></div>
+          </a>
+          <a class="make-card custom-card" href="#order" data-make="Not sure yet">
+            <img class="make-photo"
+              src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85"
+              alt="Modern sports car from another brand" loading="lazy" />
+            <div class="make-card-top"><span>Your choice, your way</span></div>
+            <div class="make-wordmark">Something<br />different?</div>
+            <div class="make-foot"><span>Letâ€™s find the right fit.</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="feature" id="why-us">
+      <div class="wrap feature-row">
+        <div class="feature-copy">
+          <div class="eyebrow section-label">From the world to Uganda</div>
+          <h2>Good cars.<br />Clear journey.</h2>
+          <p>Buying a car from overseas should feel exciting, not uncertain. Kampala Motors helps you take the next step
+            with personal guidance and a clear conversation from the very beginning.</p>
+          <div class="feature-points">
+            <div class="feature-point">
+              <div><strong>Your choice of make</strong><small>Tell us what suits your life.</small></div>
+            </div>
+            <div class="feature-point">
+              <div><strong>Brand-new options</strong><small>We source new vehicles abroad.</small></div>
+            </div>
+            <div class="feature-point">
+              <div><strong>Personal assistance</strong><small>Speak directly with our team.</small></div>
+            </div>
+            <div class="feature-point">
+              <div><strong>Uganda-focused service</strong><small>We help bring your choice home.</small></div>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="#order">Let’s talk about your car</a>
+        </div>
+        <div class="feature-visual"><img loading="lazy"
+            src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1300&q=85"
+            alt="Modern SUV ready for a journey" />
+          <div class="visual-tag">Your journey starts here</div>
+          <div class="visual-caption">
+            <div><small>Kampala Motors</small><strong>Move with confidence.</strong></div><a href="#order"
+              aria-label="Start an order"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section process" id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow section-label">Four simple steps</div>
+            <h2>From wish list<br />to your driveway.</h2>
+          </div>
+          <p class="section-sub">Start with the car you want. Tell us your preferred brand, model, and budget. We’ll
+            source a brand-new vehicle and guide you through the import process to Uganda.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process-step">
+            <div class="step-no">TELL US</div>
+            <h3>Share your requirements</h3>
+            <p>Choose your preferred brand, model and budget in our quick order form.</p>
+          </article>
+          <article class="process-step">
+            <div class="step-no">SOURCE</div>
+            <h3>We find your car</h3>
+            <p>We discuss suitable brand-new vehicles available from our global sources.</p>
+          </article>
+          <article class="process-step">
+            <div class="step-no">PLAN</div>
+            <h3>Get a clear next step</h3>
+            <p>We’ll contact you to confirm the car details, price, and import arrangements.</p>
+          </article>
+          <article class="process-step">
+            <div class="step-no">ARRIVE</div>
+            <h3>Bring your choice home</h3>
+            <p>We’ll keep you updated as your car is shipped to Uganda and help coordinate its arrival.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="order" id="order">
+      <div class="wrap order-layout">
+        <div class="order-intro">
+          <div class="eyebrow section-label">Make it yours</div>
+          <h2>What car are<br />you dreaming of?</h2>
+          <p>Share a few details and weâ€™ll get back to you personally. No pressure, just a helpful conversation about
+            the car you want.</p><a href="tel:+256755472985" class="btn btn-ghost">Call us directly</a>
+          <div class="director">
+            <div class="director-avatar">TP</div>
+            <div><strong>Talemwa Paul</strong><small>Director, Kampala Motors</small></div>
+          </div>
+        </div>
+        <div class="form-card">
+          <div class="form-title">
+            <h3>Start your car order</h3><span>Uganda Â· Worldwide sourcing</span>
+          </div>
+          <form id="orderForm">
+            <div class="form-grid">
+              <div class="field"><label for="name">Your name *</label><input id="name" name="name"
+                  placeholder="e.g. Sarah Namusoke" required autocomplete="name" /></div>
+              <div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel"
+                  placeholder="e.g. 07XX XXX XXX" required autocomplete="tel" /></div>
+              <div class="field"><label for="make">Preferred brand *</label><select id="make" name="make" required>
+                  <option value="" disabled selected>Select a brand</option>
+                  <option>Toyota</option>
+                  <option>Mercedes-Benz</option>
+                  <option>BMW</option>
+                  <option>Lexus</option>
+                  <option>Land Rover</option>
+                  <option>Nissan</option>
+                  <option>Audi</option>
+                  <option>Other / not sure yet</option>
+                </select></div>
+              <div class="field"><label for="model">Model or vehicle type</label><input id="model" name="model"
+                  placeholder="e.g. RAV4, SUV, sedan" /></div>
+              <div class="field"><label for="budget">Approximate budget</label><select id="budget" name="budget">
+                  <option value="" selected>Choose a range (optional)</option>
+                  <option>Under UGX 50 million</option>
+                  <option>UGX 50â€“100 million</option>
+                  <option>UGX 100â€“200 million</option>
+                  <option>Over UGX 200 million</option>
+                  <option>Letâ€™s discuss</option>
+                </select></div>
+              <div class="field"><label for="country">Preferred source country</label><select id="country"
+                  name="country">
+                  <option value="" selected>No preference</option>
+                  <option>Japan</option>
+                  <option>United Kingdom</option>
+                  <option>United Arab Emirates</option>
+                  <option>Germany</option>
+                  <option>Other</option>
+                </select></div>
+              <div class="field full"><label for="message">Anything else we should know?</label><textarea id="message"
+                  name="message" placeholder="Tell us about the features or details you have in mindâ€¦"></textarea>
+              </div>
+            </div>
+            <button class="btn btn-primary form-submit" type="submit">Send your enquiry</button>
+            <p class="form-note">Your enquiry will open in your email app, addressed to Kampala Motors.<br />Prefer to
+              talk? <a href="tel:+256755472985" style="color:var(--lime)">+256 755 472 985</a></p>
+            <div class="success" id="formSuccess" role="status">Your email app should open with your order details
+              ready. If it doesnâ€™t, call us on <a href="tel:+256755472985">+256 755 472 985</a> or email <a
+                href="mailto:successtalemwa66@gmail.com">successtalemwa66 [at] gmail.com</a>.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-main"><a class="footer-brand" href="#home"><span class="brand-mark">KM</span><span
+            class="brand-name">KAMPALA MOTORS<small>DRIVE WHAT MOVES YOU</small></span></a>
+        <div class="footer-links"><a href="#brands">Brands</a><a href="#why-us">About</a><a href="#process">How it
+            works</a><a href="#order">Order a car</a></div>
+        <div class="footer-contact"><a href="tel:+256755472985">+256 755 472 985</a><a
+            href="mailto:successtalemwa66@gmail.com">successtalemwa66 [at] gmail.com</a></div>
+      </div>
+      <div class="footer-bottom"><span>Â© <span id="year"></span> Kampala Motors. All rights reserved.</span><span>Led
+          by
+          <a href="#order">Talemwa Paul</a> Â· Uganda</span></div>
+    </div>
+  </footer>
+  <script>
+    const toggle = document.querySelector('.menu-toggle'), links = document.querySelector('.nav-links'); toggle.addEventListener('click', () => { const open = links.classList.toggle('open'); toggle.setAttribute('aria-expanded', open); toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); toggle.textContent = open ? 'Ã—' : 'â˜°' }); links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open menu'); toggle.textContent = 'â˜°' }));
+    document.querySelectorAll('[data-make]').forEach(card => card.addEventListener('click', () => { const make = card.dataset.make; const select = document.querySelector('#make'); const option = [...select.options].find(o => o.textContent === make); select.value = option ? option.value : 'Other / not sure yet' }));
+    const paints = {
+      black: 'https://d2s8i866417m9.cloudfront.net/photo/31531474/photo/medium-dba0916080f68dd43fbd8bfb02ac231f.jpg',
+      white: 'https://vehicle-images.dealerinspire.com/02d6-11000947/SAL1L9E92SA606235/d8ecbb8e5071c8e0a197d8f43be00f94.jpg',
+      blue: 'https://vehicle-images.dealerinspire.com/41bc-110008119/SAL119E95SA472679/ac28f5c2fe5eb4acbfa70431178b85ba.jpg',
+      silver: 'https://images.ctfassets.net/c9t6u0qhbv9e/4BQ3pjfCBLis8R8jbgwJyI/a2867bd3fe6bae6d628a1931967e9896/2025_Land_Rover_Range_Rover_Sport_Review_Lead_In.jpeg?w=1200'
+    };
+    const resizePaint = (url) => `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(url)}&w=2400&q=85`;
+    const activePaint = document.querySelector('#heroPaintActive');
+    const revealPaint = document.querySelector('#heroPaintReveal');
+    const paintChoices = document.querySelectorAll('.paint-choice');
+    let selectedPaint = 'black';
+    let paintTransitioning = false;
+    activePaint.src = resizePaint(paints.black);
+    paintChoices.forEach(choice => choice.addEventListener('click', async () => {
+      const name = choice.dataset.paint;
+      if (name === selectedPaint || paintTransitioning) return;
+      paintTransitioning = true;
+      paintChoices.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
+      revealPaint.src = resizePaint(paints[name]);
+      try { await revealPaint.decode() } catch (_) { paintTransitioning = false; return }
+      revealPaint.classList.add('is-revealing');
+      revealPaint.addEventListener('transitionend', () => {
+        activePaint.src = revealPaint.src;
+        activePaint.classList.add('is-active');
+        revealPaint.classList.remove('is-revealing');
+        selectedPaint = name;
+        paintTransitioning = false;
+      }, { once: true });
+    }));
+    document.querySelector('#year').textContent = new Date().getFullYear();
+    document.querySelector('#orderForm').addEventListener('submit', e => { e.preventDefault(); if (!e.currentTarget.reportValidity()) return; const d = new FormData(e.currentTarget); const lines = ['Hello Kampala Motors,', '', `I would like to enquire about importing a brand-new vehicle.`, `Name: ${d.get('name')}`, `Phone: ${d.get('phone')}`, `Preferred brand: ${d.get('make')}`, `Model / vehicle type: ${d.get('model') || 'Not specified'}`, `Budget: ${d.get('budget') || 'Not specified'}`, `Preferred source country: ${d.get('country') || 'No preference'}`, `Additional details: ${d.get('message') || 'None'}`]; document.querySelector('#formSuccess').classList.add('show'); window.location.href = `mailto:successtalemwa66@gmail.com?subject=${encodeURIComponent('New vehicle order enquiry â€” Kampala Motors')}&body=${encodeURIComponent(lines.join('\n'))}` });
+  </script>
+</body>
+
+</html>
